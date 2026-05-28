@@ -1,0 +1,30 @@
+{
+    "Omar Shahda": {
+        "username": "Omar Shahda",
+        "email": "omarshahda@gmail.com",
+        "password": "29a66b3f2048639db6f09fafd2de42b72ad738b20b843e1ef6cdb270f07fdc43",
+        "created": "2026-05-27 18:34:36",
+        "profile": {
+            "join_date": "2026-05-27",
+            "goals": [],
+            "statistics": {
+                "total_workouts": 0,
+                "streak": 0
+            }
+        }
+    },
+    "Shahda UST": {
+        "username": "Shahda UST",
+        "email": "omarshahda1407@gmail.com",
+        "password": "002649411cb435203d8c52264f44e7b1283736a1410976d7f8a337e652a99cb5",
+        "created": "2026-05-27 18:37:14",
+        "profile": {
+            "join_date": "2026-05-27",
+            "goals": [],
+            "statistics": {
+                "total_workouts": 0,
+                "streak": 0
+            }
+        }
+    }
+}

@@ -1,0 +1,114 @@
+{
+    "Chest Day": [
+        {
+            "exercise": "Bench Press",
+            "sets": 3,
+            "reps": 10,
+            "muscle_group": "Chest"
+        },
+        {
+            "exercise": "Incline Dumbbell Press",
+            "sets": 3,
+            "reps": 12,
+            "muscle_group": "Chest"
+        },
+        {
+            "exercise": "Cable Flyes",
+            "sets": 3,
+            "reps": 15,
+            "muscle_group": "Chest"
+        },
+        {
+            "exercise": "Push-ups",
+            "sets": 3,
+            "reps": 20,
+            "muscle_group": "Chest"
+        }
+    ],
+    "Leg Day": [
+        {
+            "exercise": "Squats",
+            "sets": 4,
+            "reps": 8,
+            "muscle_group": "Legs"
+        },
+        {
+            "exercise": "Leg Press",
+            "sets": 3,
+            "reps": 12,
+            "muscle_group": "Legs"
+        },
+        {
+            "exercise": "Lunges",
+            "sets": 3,
+            "reps": 12,
+            "muscle_group": "Legs"
+        },
+        {
+            "exercise": "Calf Raises",
+            "sets": 4,
+            "reps": 15,
+            "muscle_group": "Legs"
+        }
+    ],
+    "Back Day": [
+        {
+            "exercise": "Deadlifts",
+            "sets": 4,
+            "reps": 8,
+            "muscle_group": "Back"
+        },
+        {
+            "exercise": "Pull-ups",
+            "sets": 3,
+            "reps": 10,
+            "muscle_group": "Back"
+        },
+        {
+            "exercise": "Barbell Rows",
+            "sets": 3,
+            "reps": 12,
+            "muscle_group": "Back"
+        }
+    ],
+    "Shoulder Day": [
+        {
+            "exercise": "Overhead Press",
+            "sets": 3,
+            "reps": 10,
+            "muscle_group": "Shoulders"
+        },
+        {
+            "exercise": "Lateral Raises",
+            "sets": 3,
+            "reps": 15,
+            "muscle_group": "Shoulders"
+        },
+        {
+            "exercise": "Front Raises",
+            "sets": 3,
+            "reps": 12,
+            "muscle_group": "Shoulders"
+        }
+    ],
+    "Arm Day": [
+        {
+            "exercise": "Bicep Curls",
+            "sets": 3,
+            "reps": 12,
+            "muscle_group": "Arms"
+        },
+        {
+            "exercise": "Tricep Dips",
+            "sets": 3,
+            "reps": 15,
+            "muscle_group": "Arms"
+        },
+        {
+            "exercise": "Hammer Curls",
+            "sets": 3,
+            "reps": 12,
+            "muscle_group": "Arms"
+        }
+    ]
+}

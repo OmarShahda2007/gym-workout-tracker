@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Statistics{% endblock %}
+{% block content %}
+<h2>Statistics</h2>
+{% if stats %}
+<div class="row">
+    <div class="col-md-3"><div class="stat-card"><h3>{{ stats.total_sessions }}</h3><p>Sessions</p></div></div>
+    <div class="col-md-3"><div class="stat-card"><h3>{{ stats.total_volume }} kg</h3><p>Volume</p></div></div>
+    <div class="col-md-3"><div class="stat-card"><h3>{{ stats.total_duration }} min</h3><p>Duration</p></div></div>
+    <div class="col-md-3"><div class="stat-card"><h3>{{ stats.avg_volume_per_session }} kg</h3><p>Avg/Session</p></div></div>
+</div>
+{% endif %}
+{% if goals %}
+<h4 class="mt-4">Goals</h4>
+{% for goal in goals %}
+<div class="card mb-2"><div class="card-body">
+    <h5>{{ goal.type.replace('_', ' ').title() }}</h5>
+    <div class="progress"><div class="progress-bar" style="width: {{ goal.percentage }}%">{{ goal.percentage }}%</div></div>
+    <p class="mt-2">Status: {{ goal.status }} | Current: {{ goal.current }}/{{ goal.target }}</p>
+</div></div>
+{% endfor %}
+{% endif %}
+{% endblock %}

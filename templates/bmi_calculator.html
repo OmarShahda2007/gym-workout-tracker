@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}BMI Calculator{% endblock %}
+{% block content %}
+<h2>BMI Calculator</h2>
+<div class="row"><div class="col-md-6">
+    <div class="mb-3"><label>Weight (kg)</label><input type="number" class="form-control" id="weight" step="0.1" required></div>
+    <div class="mb-3"><label>Height (cm)</label><input type="number" class="form-control" id="height" step="0.1" required></div>
+    <button onclick="calculateBMI()" class="btn btn-primary w-100">Calculate</button>
+    <div id="bmiResult" class="mt-3"></div>
+</div></div>
+{% endblock %}
+{% block scripts %}
+<script>
+function calculateBMI() {
+    $.ajax({
+        url: '/bmi_calculator', method: 'POST', contentType: 'application/json',
+        data: JSON.stringify({weight: $('#weight').val(), height: $('#height').val()}),
+        success: function(r) {
+            $('#bmiResult').html('<div class="card"><div class="card-body text-center"><h1>'+r.bmi+'</h1><h5>'+r.category+'</h5><p>'+r.advice+'</p><p>Healthy range: '+r.healthy_range+'</p></div></div>');
+        }
+    });
+}
+</script>
+{% endblock %}

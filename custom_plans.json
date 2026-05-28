@@ -1,0 +1,20 @@
+[
+    {
+        "category": "general",
+        "difficulty": "Intermediate",
+        "created_date": "2026-05-27",
+        "exercises": [
+            "Bench",
+            "leg",
+            "push"
+        ],
+        "warm_up": [
+            "Dynamic Stretching (5 min)",
+            "Light Cardio (10 min)"
+        ],
+        "cool_down": [
+            "Static Stretching (5-10 min)",
+            "Deep Breathing (3 min)"
+        ]
+    }
+]

@@ -1,0 +1,442 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --container-bg: white;
+    --text-color: #333;
+    --card-bg: white;
+    --input-bg: white;
+    --input-border: #dee2e6;
+    --table-hover: #f8f9fa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.main-container {
+    background: var(--container-bg);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 30px auto;
+    max-width: 1200px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    animation: slideIn 0.5s ease-out;
+}
+
+.navbar {
+    background: #2c3e50 !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    padding: 10px 0;
+}
+
+.nav-link {
+    color: white !important;
+    transition: color 0.3s;
+    margin: 0 5px;
+}
+
+.nav-link:hover {
+    color: #ff6b35 !important;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.stat-card h3 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.btn-primary {
+    background: #ff6b35;
+    border: none;
+    transition: all 0.3s;
+    padding: 10px 25px;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.btn-primary:hover {
+    background: #e55d2b;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+}
+
+.btn-outline-primary {
+    color: #ff6b35;
+    border-color: #ff6b35;
+    border-radius: 8px;
+}
+
+.btn-outline-primary:hover {
+    background: #ff6b35;
+    color: white;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    margin-bottom: 20px;
+}
+
+.card:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 10px 10px 0 0 !important;
+    padding: 15px;
+}
+
+.alert {
+    margin-top: 15px;
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead {
+    background: #2c3e50;
+    color: white;
+}
+
+.table thead th {
+    border: none;
+    padding: 15px;
+}
+
+.table tbody tr {
+    transition: all 0.3s;
+}
+
+.table tbody tr:hover {
+    background: var(--table-hover);
+}
+
+.form-control {
+    border-radius: 8px;
+    border: 2px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--text-color);
+    transition: all 0.3s;
+    padding: 10px;
+}
+
+.form-control:focus {
+    border-color: #ff6b35;
+    box-shadow: 0 0 0 0.2rem rgba(255, 107, 53, 0.25);
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.form-select {
+    border-radius: 8px;
+    border: 2px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--text-color);
+}
+
+.dropdown-menu {
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    border-radius: 10px;
+}
+
+.dropdown-item {
+    padding: 10px 20px;
+    transition: all 0.3s;
+}
+
+.dropdown-item:hover {
+    background: #f8f9fa;
+}
+
+.progress {
+    height: 25px;
+    border-radius: 15px;
+    background: #e9ecef;
+    margin: 10px 0;
+}
+
+.progress-bar {
+    border-radius: 15px;
+    font-weight: bold;
+    transition: width 1s ease;
+}
+
+.badge {
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+#darkModeBtn {
+    border-radius: 20px;
+    padding: 5px 15px;
+    transition: all 0.3s;
+}
+
+#darkModeBtn:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* Dark Mode */
+.dark-mode {
+    --bg-gradient: #1a1a2e;
+    --container-bg: #16213e;
+    --text-color: #e0e0e0;
+    --card-bg: #0f3460;
+    --input-bg: #1a1a2e;
+    --input-border: #0f3460;
+    --table-hover: #0f3460;
+}
+
+.dark-mode .stat-card {
+    background: linear-gradient(135deg, #0f3460 0%, #533483 100%);
+}
+
+.dark-mode .table {
+    color: var(--text-color);
+}
+
+.dark-mode .text-muted {
+    color: #aaa !important;
+}
+
+.dark-mode .card {
+    background: var(--card-bg);
+}
+
+.dark-mode .card-header {
+    background: linear-gradient(135deg, #0f3460 0%, #533483 100%);
+}
+
+.dark-mode .dropdown-menu {
+    background: #16213e;
+    border-color: #0f3460;
+}
+
+.dark-mode .dropdown-item {
+    color: #e0e0e0;
+}
+
+.dark-mode .dropdown-item:hover {
+    background: #0f3460;
+}
+
+.dark-mode .alert-success {
+    background: #0f3460;
+    color: #4caf50;
+    border: 1px solid #4caf50;
+}
+
+.dark-mode .alert-danger {
+    background: #0f3460;
+    color: #f44336;
+    border: 1px solid #f44336;
+}
+
+.dark-mode .btn-outline-primary {
+    color: #ff6b35;
+    border-color: #ff6b35;
+}
+
+.dark-mode .btn-outline-primary:hover {
+    background: #ff6b35;
+    color: white;
+}
+
+/* Loading Overlay */
+#loadingOverlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 9999;
+}
+
+#loadingOverlay .spinner-border {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 3rem;
+    height: 3rem;
+}
+
+/* ========== LOGO STYLES (Option 7) ========== */
+.gym-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.gym-logo:hover {
+    text-decoration: none;
+}
+
+.gym-logo-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #ff6b35, #ff4500);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    animation: pulse-logo 2s infinite;
+}
+
+.gym-logo-text {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.gym-logo-text .gym {
+    color: #ff6b35;
+}
+
+.gym-logo-text .tracker {
+    color: white;
+}
+
+.gym-logo-subtitle {
+    font-size: 0.55rem;
+    color: #aaa;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: -2px;
+}
+
+@keyframes pulse-logo {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* Footer */
+footer {
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ff6b35;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #e55d2b;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-container {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    .stat-card {
+        margin-bottom: 10px;
+    }
+
+    .stat-card h3 {
+        font-size: 1.5rem;
+    }
+
+    .gym-logo-text {
+        font-size: 1.1rem;
+    }
+
+    .gym-logo-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 1.2rem;
+    }
+
+    .btn {
+        padding: 8px 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .table {
+        font-size: 0.85rem;
+    }
+}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Compare Sessions{% endblock %}
+{% block content %}
+<h2>Compare Sessions</h2>
+{% if sessions %}
+<div class="row">
+    <div class="col-md-5"><select class="form-select" id="session1">{% for s in sessions %}<option value="{{ loop.index0 }}">{{ s.timestamp[:10] }} - {{ s.exercise }}</option>{% endfor %}</select></div>
+    <div class="col-md-5"><select class="form-select" id="session2">{% for s in sessions %}<option value="{{ loop.index0 }}" {% if loop.index==2 %}selected{% endif %}>{{ s.timestamp[:10] }} - {{ s.exercise }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><button class="btn btn-primary w-100" onclick="compare()">Compare</button></div>
+</div>
+<div id="result" class="mt-4"></div>
+{% else %}<p>Need at least 2 sessions.</p>{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+function compare() {
+    $.ajax({
+        url: '/api/compare_sessions', method: 'POST', contentType: 'application/json',
+        data: JSON.stringify({session1: $('#session1').val(), session2: $('#session2').val()}),
+        success: function(r) {
+            if(r.success) {
+                $('#result').html('<div class="card"><div class="card-body"><h5>'+r.session1.exercise+' vs '+r.session2.exercise+'</h5><p>Volume change: '+r.comparison.volume_change+' kg</p><p>Trend: '+r.comparison.trend+'</p></div></div>');
+            }
+        }
+    });
+}
+</script>
+{% endblock %}

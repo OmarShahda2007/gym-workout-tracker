@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Create Plan{% endblock %}
+{% block content %}
+<h2>Create Workout Plan</h2>
+<div id="alertContainer"></div>
+<form id="planForm">
+    <div class="mb-3"><label>Plan Name</label><input type="text" class="form-control" id="category" required></div>
+    <div class="mb-3"><label>Difficulty</label><select class="form-select" id="difficulty"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div>
+    <div class="mb-3"><label>Exercises (comma-separated)</label><input type="text" class="form-control" id="exercises" required></div>
+    <button type="submit" class="btn btn-primary w-100">Create Plan</button>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+$('#planForm').on('submit', function(e) {
+    e.preventDefault();
+    var exercises = $('#exercises').val().split(',').map(function(e) { return e.trim(); });
+    $.ajax({
+        url: '/create_plan', method: 'POST', contentType: 'application/json',
+        data: JSON.stringify({category: $('#category').val(), difficulty: $('#difficulty').val(), exercises: exercises}),
+        success: function(r) {
+            if(r.success) {
+                $('#alertContainer').html('<div class="alert alert-success">'+r.message+'</div>');
+                $('#planForm')[0].reset();
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

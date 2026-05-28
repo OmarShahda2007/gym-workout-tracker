@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Set Goal{% endblock %}
+{% block content %}
+<h2>Set Fitness Goal</h2>
+<div id="alertContainer"></div>
+<form id="goalForm">
+    <div class="mb-3"><label>Goal Type</label><select class="form-select" id="goal_type"><option value="weight_loss">Weight Loss</option><option value="strength_gain">Strength Gain</option><option value="endurance">Endurance</option><option value="muscle_gain">Muscle Gain</option></select></div>
+    <div class="mb-3"><label>Target Value</label><input type="number" class="form-control" id="target" step="0.1" required></div>
+    <div class="mb-3"><label>Starting Value</label><input type="number" class="form-control" id="start" step="0.1" value="0"></div>
+    <div class="mb-3"><label>Deadline</label><input type="date" class="form-control" id="deadline" required></div>
+    <button type="submit" class="btn btn-primary w-100">Set Goal</button>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+$('#goalForm').on('submit', function(e) {
+    e.preventDefault();
+    $.ajax({
+        url: '/set_goal', method: 'POST', contentType: 'application/json',
+        data: JSON.stringify({goal_type: $('#goal_type').val(), target: parseFloat($('#target').val()), start: parseFloat($('#start').val())||0, deadline: $('#deadline').val()}),
+        success: function(r) {
+            if(r.success) {
+                $('#alertContainer').html('<div class="alert alert-success">'+r.message+'</div>');
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

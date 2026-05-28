@@ -1,0 +1,21 @@
+[
+    {
+        "exercise": "chest",
+        "sets": 3,
+        "reps": [
+            13,
+            10,
+            10
+        ],
+        "weights": [
+            20,
+            20,
+            20
+        ],
+        "duration": 30.0,
+        "notes": "",
+        "timestamp": "2026-05-27 18:38:21",
+        "volume": 660,
+        "avg_intensity": 220.0
+    }
+]

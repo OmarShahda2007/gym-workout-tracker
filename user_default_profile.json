@@ -1,0 +1,23 @@
+[
+    {
+        "user_id": "default",
+        "join_date": "2026-05-27",
+        "goals": [
+            {
+                "type": "weight_loss",
+                "target": 70.0,
+                "current": 100.0,
+                "start": 100.0,
+                "deadline": "2026-08-30",
+                "created": "2026-05-27",
+                "updates": []
+            }
+        ],
+        "workout_history": [],
+        "statistics": {
+            "total_workouts": 1,
+            "streak": 0,
+            "personal_records": []
+        }
+    }
+]

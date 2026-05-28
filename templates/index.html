@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Gym Tracker{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<div id="alertContainer"></div>
+<div class="row mt-4">
+    <div class="col-md-3"><div class="stat-card"><h3 id="totalWorkouts">{{ total_workouts }}</h3><p>Total Workouts</p></div></div>
+    <div class="col-md-3"><div class="stat-card"><h3 id="totalVolume">{{ total_volume }} kg</h3><p>Total Volume</p></div></div>
+    <div class="col-md-3"><div class="stat-card"><h3 id="weeklyWorkouts">-</h3><p>This Week</p></div></div>
+    <div class="col-md-3"><div class="stat-card"><h3 id="streak">-</h3><p>Day Streak</p></div></div>
+</div>
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card"><div class="card-body">
+            <h5>Quick Actions</h5>
+            <a href="/log_workout" class="btn btn-primary w-100 mb-2">Log Workout</a>
+            <a href="/view_history" class="btn btn-outline-primary w-100 mb-2">View History</a>
+            <a href="/create_plan" class="btn btn-outline-primary w-100 mb-2">Create Plan</a>
+            <a href="/set_goal" class="btn btn-outline-primary w-100 mb-2">Set Goal</a>
+            <a href="/bmi_calculator" class="btn btn-outline-primary w-100">BMI Calculator</a>
+        </div></div>
+    </div>
+    <div class="col-md-6">
+        <div class="card"><div class="card-body">
+            <h5>Last Workout</h5>
+            {% if last_workout %}
+                <p>Exercise: {{ last_workout.exercise }}</p>
+                <p>Date: {{ last_workout.timestamp[:10] }}</p>
+                <p>Volume: {{ "%.1f"|format(last_workout.volume) }} kg</p>
+            {% else %}
+                <p>No workouts yet. Start your journey!</p>
+            {% endif %}
+        </div></div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+$(document).ready(function() {
+    $.get('/api/dashboard_stats', function(data) {
+        $('#totalWorkouts').text(data.total_workouts);
+        $('#totalVolume').text(data.total_volume + ' kg');
+        $('#weeklyWorkouts').text(data.workouts_this_week);
+        $('#streak').text(data.streak + ' days');
+    });
+    $.get('/motivation', function(data) {
+        console.log(data.quote);
+    });
+});
+</script>
+{% endblock %}

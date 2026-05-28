@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Log Workout{% endblock %}
+{% block content %}
+<h2>Log Workout Session</h2>
+<div id="alertContainer"></div>
+<form id="workoutForm">
+    <div class="mb-3"><label>Exercise Name</label><input type="text" class="form-control" id="exercise" required></div>
+    <div class="row">
+        <div class="col-md-6 mb-3"><label>Sets</label><input type="number" class="form-control" id="numSets" min="1" max="20" value="3" required></div>
+        <div class="col-md-6 mb-3"><label>Duration (min)</label><input type="number" class="form-control" id="duration" min="1" max="300" value="30" required></div>
+    </div>
+    <div class="mb-3"><label>Notes</label><textarea class="form-control" id="notes" rows="2"></textarea></div>
+    <div id="setsContainer"></div>
+    <button type="submit" class="btn btn-primary w-100 mt-3">Log Workout</button>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+function generateSets() {
+    var num = $('#numSets').val(), html = '';
+    for(var i=1; i<=num; i++) {
+        html += '<div class="row mb-2"><div class="col"><input type="number" class="form-control set-rep" placeholder="Reps" min="1" max="100" value="10" required></div><div class="col"><input type="number" class="form-control set-weight" placeholder="Weight (kg)" step="0.5" min="0" max="500" value="20" required></div></div>';
+    }
+    $('#setsContainer').html(html);
+}
+$(document).ready(function() {
+    generateSets();
+    $('#numSets').on('change', generateSets);
+    $('#workoutForm').on('submit', function(e) {
+        e.preventDefault();
+        var reps = [], weights = [];
+        $('.set-rep').each(function() { reps.push(parseInt($(this).val()) || 0); });
+        $('.set-weight').each(function() { weights.push(parseFloat($(this).val()) || 0); });
+        $.ajax({
+            url: '/log_workout', method: 'POST', contentType: 'application/json',
+            data: JSON.stringify({
+                exercise: $('#exercise').val(), sets: parseInt($('#numSets').val()),
+                reps: reps, weights: weights, duration: parseFloat($('#duration').val()),
+                notes: $('#notes').val()
+            }),
+            success: function(r) {
+                if(r.success) {
+                    $('#alertContainer').html('<div class="alert alert-success">'+r.message+'</div>');
+                    $('#workoutForm')[0].reset();
+                    $('#numSets').val(3);
+                    generateSets();
+                }
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
